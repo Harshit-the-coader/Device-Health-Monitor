@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Device Health Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <h1>Device Health</h1>
+      </div>
+      <p class="tagline">Smart scan • Instant prediction</p>
+    </header>
+
+    <main class="main">
+      <div class="scan-section" id="scanSection">
+        <button class="scan-btn" id="scanBtn" aria-label="Scan device">
+          <span class="scan-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 21h5v-5"/>
+            </svg>
+          </span>
+          <span class="scan-btn-text">Scan My Device</span>
+        </button>
+        <p class="scan-hint">Open this page on your smartphone for best results</p>
+      </div>
+
+      <div class="results-section hidden" id="resultsSection">
+        <div class="health-score-card" id="healthScoreCard">
+          <div class="score-circle" id="scoreCircle">
+            <svg viewBox="0 0 120 120">
+              <circle class="score-bg" cx="60" cy="60" r="54"/>
+              <circle class="score-fill" id="scoreFill" cx="60" cy="60" r="54"/>
+            </svg>
+            <span class="score-value" id="scoreValue">0</span>
+          </div>
+          <h2 class="score-label" id="scoreLabel">Excellent</h2>
+          <p class="score-prediction" id="scorePrediction"></p>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Metrics populated by JS -->
+        </div>
+
+        <div class="recommendations" id="recommendations">
+          <h3>Recommendations</h3>
+          <ul id="recommendationsList"></ul>
+        </div>
+
+        <button class="scan-again-btn" id="scanAgainBtn">Scan Again</button>
+      </div>
+
+      <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loader">
+          <div class="loader-ring"></div>
+          <p>Analyzing device...</p>
+        </div>
+      </div>
+
+      <div class="error-message hidden" id="errorMessage">
+        <p>Some features require HTTPS. For full scanning, open this page via a secure connection (https://).</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Data stays on your device • No data collected</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
